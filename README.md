@@ -17,11 +17,18 @@ Official implementation of **Teacher Reversal Alignment (TRA)**, with privileged
 
 **LoRA is the default and only supported training method. Base-model parameters remain frozen; only adapters are updated. Full-parameter fine-tuning is not supported.**
 
-![Privileged teachers regulate reasoning: moving toward a solution-privileged teacher reduces thinking, while moving away increases it.](pictures/thinking_switches.svg)
+![Privileged teachers are thinking switches, not knowledge providers: aligning with a solution-privileged teacher suppresses reasoning; moving away activates it.](pictures/thinking_switches.svg)
 
-## Why thinking switches?
+## Core claim
 
-On-Policy Self-Distillation (OPSD) is often understood as transferring knowledge from a teacher that sees a solution to a student that sees only the problem. The teacher and student share the same base model; their different contexts produce different next-token distributions along student-generated trajectories. Our central claim is that, in this setting, **privileged teachers act as thinking switches: they regulate how much students think**.
+> [!IMPORTANT]
+> **Privileged teachers were never knowledge providers; they were thinking switches all along.**
+>
+> **In On-Policy Self-Distillation (OPSD), privileged teachers do not possess additional knowledge for the student to distill. Providing a reference solution instead produces a weaker teacher that reasons less.**
+>
+> **Aligning with this teacher suppresses student thinking and weakens reasoning; moving away activates thinking and improves reasoning. TRA's gains come from reversing this thinking-control signal, not from transferring solution knowledge.**
+
+OPSD is commonly interpreted as knowledge transfer from a teacher that sees an extra solution to a student that sees only the problem. We challenge that interpretation. The teacher and student share the same base model; privileged context changes the teacher's next-token distribution along student-generated trajectories. The role of this distributional change is to control how the student thinks.
 
 - **A distillation objective can conceal a different optimization direction.** Direct forward KL brings students closer to solution-privileged teachers, but shortens reasoning and degrades performance in our experiments. Clipped OPSD improves performance while student–teacher KL increases. Our gradient analysis shows that clipping changes the effective target distribution, so its gains cannot simply be interpreted as better imitation of the original teacher.
 - **Reversing alignment activates reasoning.** TRA explicitly constructs a target that favors tokens preferred by the student over the privileged teacher. Moving away from solution-privileged teachers increases reasoning length and improves reasoning performance across Qwen3-1.7B, Qwen3-4B, and Qwen3-8B. This intervention directly tests the thinking-control mechanism.
