@@ -48,11 +48,11 @@ Both student and teacher use **non-thinking mode** in the paper. Longer reasonin
   <img src="pictures/aime24_reasoning_length.svg" width="36%" alt="Average inference length on AIME24 for Base, OPSD, and TRA.">
 </p>
 
-Figure 1 of the arXiv submission. TRA reaches AIME24 Avg@16 scores of **41.0%, 67.1%, and 73.8%** on Qwen3-1.7B, Qwen3-4B, and Qwen3-8B, respectively, outperforming all compared methods. Average inference length increases to **5.58×, 3.75×, and 3.80×** that of the base models under a **32,768-token response limit**.
+TRA reaches AIME24 Avg@16 scores of **41.0%, 67.1%, and 73.8%** on Qwen3-1.7B, Qwen3-4B, and Qwen3-8B, respectively, outperforming all compared methods. Average inference length increases to **5.58×, 3.75×, and 3.80×** that of the base models under a **32,768-token response limit**.
 
 ### Avg@16 across seven reasoning benchmarks
 
-The following reproduces **Table 4 of the arXiv submission**. Scores are Avg@16 (%); **bold** indicates the best result within each model size, and subscripts give gains over Base in percentage points. Scores and gains are rounded independently, as in the paper.
+Scores are Avg@16 (%); higher is better. **Bold** indicates the best result within each model size, and subscripts give gains over Base in percentage points. Scores and gains are rounded independently.
 
 | Model | Method | AMC23 | AIME24 | AIME25 | AIME26 | MATH-500 | SciBench | LogiQA2.0 | Mean |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -172,7 +172,7 @@ The training runtime is adapted from FrugalOPL. Code is released under the [Apac
 
 ## Paper
 
-The paper has been **submitted to arXiv**. The public paper link and citation will be added once the arXiv identifier is available. The results and figures above follow the submitted version.
+The paper has been **submitted to arXiv**. The public paper link and citation will be added once the arXiv identifier is available.
 
 ## Community
 
