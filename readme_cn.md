@@ -6,11 +6,11 @@
 
 QiangQiang He\*、Jin Li\*、Mingxuan Du、Benfeng Xu
 
-\* 同等贡献。论文撰写中。
+\* 同等贡献。
 
 [English](README.md) | **简体中文**
 
-本项目提供 **Teacher Reversal Alignment（TRA，教师反向对齐）** 和特权 **Forward KL（FKL，前向 KL）** 的研究代码，支持 LoRA 训练与离线评测。
+本项目是 **Teacher Reversal Alignment（TRA，教师反向对齐）** 的官方实现，同时提供特权 **Forward KL（FKL，前向 KL）** 作为对齐基线，支持 LoRA 训练与离线评测。
 
 ![特权教师调节推理行为：靠近拥有解答的教师减少思考，远离教师增加思考。](pictures/thinking_switches.png)
 
@@ -24,11 +24,11 @@ On-Policy Self-Distillation（OPSD）通常被理解为：教师看到额外解�
 
 论文中的学生和教师均使用 **non-thinking 模式**。更长的推理通过训练产生，实验全程没有开启模型显式的 thinking 模式。
 
-### AIME24 代表性结果
+### AIME24 实验结果
 
 ![Qwen3-1.7B、Qwen3-4B 和 Qwen3-8B 在 AIME24 上的 Avg@16 与平均回复长度。](pictures/aime24_results.png)
 
-图中的论文实验每题采样 16 个回复，**最大回复长度为 32,768 tokens**。TRA 在 Qwen3-1.7B、Qwen3-4B 和 Qwen3-8B 上的 Avg@16 分别达到 **39.6%、65.8% 和 73.3%**，同时推理长度显著增长。这些数值来自图中的论文实验，仓库附带的五条样例数据仅用于展示数据格式。
+在 AIME24 上，TRA 在 Qwen3-1.7B、Qwen3-4B 和 Qwen3-8B 上的 Avg@16 分别达到 **39.6%、65.8% 和 73.3%**，较基础模型分别提升 **25.8、42.7 和 46.8 个百分点**。评测每题采样 16 个回复，**最大回复长度为 32,768 tokens**。如上图所示，推理性能提升的同时，推理长度也显著增长。
 
 ## 方法
 
@@ -39,10 +39,10 @@ r_{t,n}(v) = \frac{p_t(v)\left(p_t(v)/q_t(v)\right)^n}{\sum_u p_t(u)\left(p_t(u)
 $$
 
 $$
-\mathcal{L}_{\mathrm{TRA}} = \mathbb{E}\left[\frac{1}{T}\sum_{t=1}^{T}D_{\mathrm{KL}}\left(\operatorname{sg}(r_{t,n})\,\|\,p_t\right)\right].
+\mathcal{L}_{\mathrm{TRA}} = \mathbb{E}\left[\frac{1}{T}\sum_{t=1}^{T}D_{\mathrm{KL}}\left(\mathrm{sg}(r_{t,n})\,\|\,p_t\right)\right].
 $$
 
-当 $n=1$ 时，目标分布正比于 $p_t^2/q_t$。FKL 则直接最小化 $D_{\mathrm{KL}}(\operatorname{sg}(q_t)\,\|\,p_t)$。两种算法都使用**带特权上下文的冻结基础模型作为教师**，只更新学生的 LoRA adapter。
+其中 $\mathrm{sg}$ 表示停止梯度。当 $n=1$ 时，目标分布正比于 $p_t^2/q_t$。FKL 则直接最小化 $D_{\mathrm{KL}}(\mathrm{sg}(q_t)\,\|\,p_t)$。两种算法都使用**带特权上下文的冻结基础模型作为教师**，只更新学生的 LoRA adapter。
 
 实现中，分布在学生选出的 top-512 词表支持集上计算。TRA 还会筛选目标 token：其学生概率至少达到最大概率的 `tra_plausible_fraction` 倍。主要参数如下：
 

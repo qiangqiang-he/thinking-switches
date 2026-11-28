@@ -4,11 +4,11 @@
 
 QiangQiang He\*, Jin Li\*, Mingxuan Du, Benfeng Xu
 
-\* Equal contribution. Manuscript in preparation.
+\* Equal contribution.
 
 **English** | [简体中文](readme_cn.md)
 
-Research code for **Teacher Reversal Alignment (TRA)** and privileged **Forward KL (FKL)**, with LoRA training and offline evaluation.
+Official implementation of **Teacher Reversal Alignment (TRA)**, with privileged **Forward KL (FKL)** as an alignment baseline. The repository supports LoRA training and offline evaluation.
 
 ![Privileged teachers regulate reasoning: moving toward a solution-privileged teacher reduces thinking, while moving away increases it.](pictures/thinking_switches.png)
 
@@ -22,11 +22,11 @@ On-Policy Self-Distillation (OPSD) is often understood as transferring knowledge
 
 Both student and teacher use **non-thinking mode** in the paper. Longer reasoning emerges through training; the model's explicit thinking mode is not enabled.
 
-### Selected AIME24 results
+### AIME24 results
 
 ![AIME24 Avg@16 and average response length for Qwen3-1.7B, Qwen3-4B, and Qwen3-8B.](pictures/aime24_results.png)
 
-The paper's AIME24 comparison uses 16 responses per question and a **32,768-token response limit**. TRA reaches Avg@16 scores of **39.6%, 65.8%, and 73.3%** for Qwen3-1.7B, Qwen3-4B, and Qwen3-8B, respectively, alongside increased reasoning length. These are the selected paper results shown in the figure, rather than scores from the bundled five-record sample dataset.
+On AIME24, TRA achieves Avg@16 scores of **39.6%, 65.8%, and 73.3%** on Qwen3-1.7B, Qwen3-4B, and Qwen3-8B, respectively, improving over the base models by **25.8, 42.7, and 46.8 percentage points**. Evaluation uses 16 responses per question and a **32,768-token response limit**. These gains are accompanied by substantial increases in reasoning length, as shown above.
 
 ## Method
 
@@ -37,10 +37,10 @@ r_{t,n}(v) = \frac{p_t(v)\left(p_t(v)/q_t(v)\right)^n}{\sum_u p_t(u)\left(p_t(u)
 $$
 
 $$
-\mathcal{L}_{\mathrm{TRA}} = \mathbb{E}\left[\frac{1}{T}\sum_{t=1}^{T}D_{\mathrm{KL}}\left(\operatorname{sg}(r_{t,n})\,\|\,p_t\right)\right].
+\mathcal{L}_{\mathrm{TRA}} = \mathbb{E}\left[\frac{1}{T}\sum_{t=1}^{T}D_{\mathrm{KL}}\left(\mathrm{sg}(r_{t,n})\,\|\,p_t\right)\right].
 $$
 
-At $n=1$, the target is proportional to $p_t^2/q_t$. FKL instead minimizes $D_{\mathrm{KL}}(\operatorname{sg}(q_t)\,\|\,p_t)$ directly. Both algorithms use a **frozen privileged base model as teacher** and update only the student's LoRA adapter.
+Here $\mathrm{sg}$ denotes stop-gradient. At $n=1$, the target is proportional to $p_t^2/q_t$. FKL instead minimizes $D_{\mathrm{KL}}(\mathrm{sg}(q_t)\,\|\,p_t)$ directly. Both algorithms use a **frozen privileged base model as teacher** and update only the student's LoRA adapter.
 
 The implementation computes distributions on the student's top-512 vocabulary support. TRA additionally filters its target to tokens with student probability at least `tra_plausible_fraction` times the maximum. The main TRA settings are:
 
