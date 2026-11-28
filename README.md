@@ -123,7 +123,7 @@ bash scripts/setup_env.sh
 source .venv/bin/activate
 ```
 
-With LoRA, **Qwen3-1.7B and Qwen3-4B can be trained effectively on two RTX 4090 GPUs**, and **Qwen3-8B on two RTX 5090 GPUs**.
+Our framework is based on our own **FrugalOPL**. **Qwen3-1.7B, Qwen3-4B, and Qwen3-8B can all be trained effectively with LoRA using just two RTX 4090 GPUs (24 GB each).**
 
 Prepare local model files and JSON/JSONL datasets using [data/sample.json](data/sample.json) as the schema reference. The repository includes only five synthetic examples. Set your model and data paths in YAML before launching.
 

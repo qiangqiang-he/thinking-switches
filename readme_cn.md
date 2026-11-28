@@ -125,7 +125,7 @@ bash scripts/setup_env.sh
 source .venv/bin/activate
 ```
 
-采用 LoRA 时，**Qwen3-1.7B 和 Qwen3-4B 均可在双卡 RTX 4090 上有效训练**，**Qwen3-8B 可在双卡 RTX 5090 上有效训练**。
+本框架基于自研的 **FrugalOPL**，**只需两张 RTX 4090（每张 24 GB），即可对 Qwen3-1.7B、Qwen3-4B 和 Qwen3-8B 三个模型进行有效的 LoRA 训练。**
 
 在本地准备模型文件与 JSON/JSONL 数据集，数据格式参考 [data/sample.json](data/sample.json)。仓库只提供五条人工构造的样例。启动前请在 YAML 中设置实际模型和数据路径。
 
