@@ -89,8 +89,9 @@ def validate_config(config):
     if not 0 < engine["gpu_memory_utilization"] < 1:
         raise ValueError("gpu_memory_utilization must be in (0,1).")
     data = config["controller"]["data"]
-    if type(config["learner"]["execution"].get("activation_offload", False)) is not bool:
-        raise ValueError("learner.execution.activation_offload must be a boolean.")
+    for field in ["activation_offload", "optimizer_state_offload"]:
+        if type(config["learner"]["execution"].get(field, False)) is not bool:
+            raise ValueError(f"learner.execution.{field} must be a boolean.")
     for key in ["max_prompt_length", "max_response_length"]:
         positive_int(data[key], f"controller.data.{key}")
     positive_int(config["controller"]["max_steps"], "controller.max_steps")

@@ -97,7 +97,15 @@ class Learner:
     def activate(self):
         self.model.to(self.device)
 
+    def _optimizer_state_to(self, device):
+        for state in self.optimizer.state.values():
+            for name, value in state.items():
+                if name != "step" and isinstance(value, torch.Tensor):
+                    state[name] = value.to(device)
+
     def release(self):
+        if self.config["learner"]["execution"].get("optimizer_state_offload", False):
+            self._optimizer_state_to("cpu")
         if self.device.type != "cuda" or not resolve_scheduling(self.config).shared:
             return
         for value in self.model.parameters():
@@ -209,7 +217,10 @@ class Learner:
         if not math.isfinite(norm):
             raise FloatingPointError("The LoRA gradient is not finite.")
         if update.item():
+            if self.config["learner"]["execution"].get("optimizer_state_offload", False):
+                self._optimizer_state_to(self.device)
             self.optimizer.step()
+        self.optimizer.zero_grad(set_to_none=True)
         self.global_step += 1
         stats = [None] * self.world_size
         rng = {
