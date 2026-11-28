@@ -12,21 +12,23 @@ Official implementation of **Teacher Reversal Alignment (TRA)**, with privileged
 
 **LoRA is the default and only supported training method. Base-model parameters remain frozen; only adapters are updated. Full-parameter fine-tuning is not supported.**
 
-![Privileged teachers regulate reasoning: moving toward a solution-privileged teacher reduces thinking, while moving away increases it.](pictures/thinking_switches.png)
+![Privileged teachers regulate reasoning: moving toward a solution-privileged teacher reduces thinking, while moving away increases it.](pictures/thinking_switches.svg)
 
 ## Why thinking switches?
 
-On-Policy Self-Distillation (OPSD) is often understood as transferring knowledge from a teacher that sees a solution to a student that sees only the problem. Our experiments point to a different mechanism: **privileged teachers regulate how much students think**.
+On-Policy Self-Distillation (OPSD) is often understood as transferring knowledge from a teacher that sees a solution to a student that sees only the problem. The teacher and student share the same base model; their different contexts produce different next-token distributions along student-generated trajectories. Our central claim is that, in this setting, **privileged teachers act as thinking switches: they regulate how much students think**.
 
-- **Alignment direction matters.** Direct forward KL toward a solution-privileged teacher reduces reasoning length and degrades performance in our experiments. Clipped OPSD improves reasoning while student–teacher KL increases.
-- **Reversing alignment activates reasoning.** TRA explicitly favors tokens preferred by the student over the privileged teacher. Gains persist with irrelevant solutions from other problems, showing that relevant solution knowledge is unnecessary for this effect.
-- **The form of privilege matters.** Answer-only privilege depends on whether the supplied answer matches the student's answer. More reasoning alone also does not guarantee better performance under a fixed generation budget.
+- **A distillation objective can conceal a different optimization direction.** Direct forward KL brings students closer to solution-privileged teachers, but shortens reasoning and degrades performance in our experiments. Clipped OPSD improves performance while student–teacher KL increases. Our gradient analysis shows that clipping changes the effective target distribution, so its gains cannot simply be interpreted as better imitation of the original teacher.
+- **Reversing alignment activates reasoning.** TRA explicitly constructs a target that favors tokens preferred by the student over the privileged teacher. Moving away from solution-privileged teachers increases reasoning length and improves reasoning performance across Qwen3-1.7B, Qwen3-4B, and Qwen3-8B. This intervention directly tests the thinking-control mechanism.
+- **Relevant solution knowledge is unnecessary for this effect.** Solutions sampled from unrelated training problems still produce reasoning expansion and performance gains. Relevant and irrelevant solutions also induce highly consistent token-level likelihood shifts, particularly for exploratory and reflective expressions. These observations connect the gains to changes in reasoning behavior rather than the transfer of problem-specific solution knowledge.
+- **Answer privilege controls thinking through answer consistency.** When a privileged answer matches the student's generated answer, moving away from the teacher increases thinking; when it mismatches, moving away reduces thinking. Matching is independent of correctness. This explains why answer-only privilege can have different effects from solution privilege.
+- **More thinking is not always better.** Reversal strength controls reasoning expansion. Excessive expansion can exhaust a fixed generation budget and truncate the final answer, so effective thinking control must account for both reasoning performance and response length.
 
 Both student and teacher use **non-thinking mode** in the paper. Longer reasoning emerges through training; the model's explicit thinking mode is not enabled.
 
 ### AIME24 results
 
-![AIME24 Avg@16 and average response length for Qwen3-1.7B, Qwen3-4B, and Qwen3-8B.](pictures/aime24_results.png)
+![AIME24 Avg@16 and average response length for Qwen3-1.7B, Qwen3-4B, and Qwen3-8B.](pictures/aime24_results.svg)
 
 On AIME24, TRA achieves Avg@16 scores of **39.6%, 65.8%, and 73.3%** on Qwen3-1.7B, Qwen3-4B, and Qwen3-8B, respectively, improving over the base models by **25.8, 42.7, and 46.8 percentage points**. Evaluation uses 16 responses per question and a **32,768-token response limit**. These gains are accompanied by substantial increases in reasoning length, as shown above.
 
@@ -52,7 +54,7 @@ The implementation computes student and teacher distributions on the student's t
 | `algorithm.tra_ratio_power` | `1.0` | Reversal strength $n$ |
 | `algorithm.tra_loss_alpha` | `1.0` | Loss multiplier |
 
-![TRA training dynamics: reversal strengths n=1 and n=0.1, including KL, response length, Avg@16, and Pass@16.](pictures/tra_training_dynamics.png)
+![TRA training dynamics: reversal strengths n=1 and n=0.1, including KL, response length, Avg@16, and Pass@16.](pictures/tra_training_dynamics.svg)
 
 The paper studies both $n=1$ and $n=0.1$; shipped TRA profiles default to `1.0`. Use `tra_ratio_power: 0.1` for weaker reversal.
 
@@ -166,9 +168,11 @@ Set `algorithm.privilege` to any of the following for **either TRA or FKL**. Bot
 
 Solution contexts are supplied as a question–solution conversation example followed by the target question. Answer contexts are appended to the question prompt. The student always generates from the question alone. `matched_answer` falls back to the reference answer if extraction fails; `mismatched_answer` uses a conflicting answer from another response to the same question, with an answer-perturbation fallback when needed.
 
-![Answer-only privilege: matching and mismatching the student's answer can reverse the direction of thinking control.](pictures/answer_consistency.png)
+![Answer-only privilege: matching and mismatching the student's answer can reverse the direction of thinking control.](pictures/answer_consistency.svg)
 
 Matching refers to the **student's generated answer**, independently of its correctness. In the paper's answer-only experiments, moving away from a matched-answer teacher increases thinking, while moving away from a mismatched-answer teacher reduces it.
+
+Token-level analysis distinguishes two mechanisms. Privileged solutions suppress reasoning-control expressions such as “wait” and “check”; TRA counteracts these shortcuts and encourages more extensive reasoning. Privileged answers act more strongly on termination: matched answers increase EOS likelihood, while mismatched answers decrease it. Reversing these signals changes when students stop, which helps explain why similar increases in response length need not yield similar reasoning improvements.
 
 ### Shared defaults and checkpoints
 
