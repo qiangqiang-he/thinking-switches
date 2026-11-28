@@ -1,13 +1,13 @@
 # Thinking Switches
 
-[![arXiv: coming soon](pictures/badge_arxiv.svg)](#community)
+[![arXiv: submitted](pictures/badge_arxiv.svg)](#paper)
 [![Hugging Face: coming soon](pictures/badge_huggingface.svg)](#community)
-[![WeChat: coming soon](pictures/badge_wechat.svg)](#wechat-group)
-[![GitHub Discussions: coming soon](pictures/badge_discussions.svg)](#community)
+[![WeChat: join group](pictures/badge_wechat.svg)](#wechat-group)
+[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/thinking-switches/discussions)
 
 **Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along**
 
-QiangQiang He\*, Jin Li\*, Mingxuan Du, Benfeng Xu
+Qiangqiang He\*, Jin Li\*, Mingxuan Du, Benfeng Xu
 
 \* Equal contribution.
 
@@ -27,15 +27,41 @@ On-Policy Self-Distillation (OPSD) is often understood as transferring knowledge
 - **Reversing alignment activates reasoning.** TRA explicitly constructs a target that favors tokens preferred by the student over the privileged teacher. Moving away from solution-privileged teachers increases reasoning length and improves reasoning performance across Qwen3-1.7B, Qwen3-4B, and Qwen3-8B. This intervention directly tests the thinking-control mechanism.
 - **Relevant solution knowledge is unnecessary for this effect.** Solutions sampled from unrelated training problems still produce reasoning expansion and performance gains. Relevant and irrelevant solutions also induce highly consistent token-level likelihood shifts, particularly for exploratory and reflective expressions. These observations connect the gains to changes in reasoning behavior rather than the transfer of problem-specific solution knowledge.
 - **Answer privilege controls thinking through answer consistency.** When a privileged answer matches the student's generated answer, moving away from the teacher increases thinking; when it mismatches, moving away reduces thinking. Matching is independent of correctness. This explains why answer-only privilege can have different effects from solution privilege.
+- **Stronger teachers are also affected.** With Qwen3-4B-Instruct-2507 teaching Qwen3-1.7B, adding privileged solutions reduces mean Avg@16 across seven benchmarks from 53.6% to 51.2%. Privileged information suppresses reasoning even when the teacher is substantially stronger than the student.
 - **More thinking is not always better.** Reversal strength controls reasoning expansion. Excessive expansion can exhaust a fixed generation budget and truncate the final answer, so effective thinking control must account for both reasoning performance and response length.
 
 Both student and teacher use **non-thinking mode** in the paper. Longer reasoning emerges through training; the model's explicit thinking mode is not enabled.
 
-### AIME24 results
+## Results
 
-![AIME24 Avg@16 and average response length for Qwen3-1.7B, Qwen3-4B, and Qwen3-8B.](pictures/aime24_results.svg)
+### AIME24 performance and reasoning length
 
-On AIME24, TRA achieves Avg@16 scores of **39.6%, 65.8%, and 73.3%** on Qwen3-1.7B, Qwen3-4B, and Qwen3-8B, respectively, improving over the base models by **25.8, 42.7, and 46.8 percentage points**. Evaluation uses 16 responses per question and a **32,768-token response limit**. These gains are accompanied by substantial increases in reasoning length, as shown above.
+<p align="center">
+  <img src="pictures/aime24_results.svg" width="62%" alt="AIME24 Avg@16 comparison with Base, OPSD, RLCSD, RLSD, PreSO, and DualOPSD.">
+  <img src="pictures/aime24_reasoning_length.svg" width="36%" alt="Average inference length on AIME24 for Base, OPSD, and TRA.">
+</p>
+
+Figure 1 of the arXiv submission. TRA reaches AIME24 Avg@16 scores of **41.0%, 67.1%, and 73.8%** on Qwen3-1.7B, Qwen3-4B, and Qwen3-8B, respectively, outperforming all compared methods. Average inference length increases to **5.58×, 3.75×, and 3.80×** that of the base models under a **32,768-token response limit**.
+
+### Avg@16 across seven reasoning benchmarks
+
+The following reproduces **Table 4 of the arXiv submission**. Scores are Avg@16 (%); **bold** indicates the best result within each model size, and subscripts give gains over Base in percentage points. Scores and gains are rounded independently, as in the paper.
+
+| Model | Method | AMC23 | AIME24 | AIME25 | AIME26 | MATH-500 | SciBench | LogiQA2.0 | Mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-1.7B | Base | 46.7 | 14.4 | 6.9 | 8.8 | 76.6 | 37.5 | 58.5 | 35.6 |
+| Qwen3-1.7B | OPSD | 49.8 | 18.3 | 15.6 | 16.9 | 78.6 | 20.6 | 57.2 | 36.7 |
+| Qwen3-1.7B | TRA | **70.6**<sub>+23.9</sub> | **41.0**<sub>+26.7</sub> | **31.3**<sub>+24.4</sub> | **31.3**<sub>+22.5</sub> | **90.1**<sub>+13.5</sub> | **48.6**<sub>+11.0</sub> | **60.4**<sub>+1.8</sub> | **53.3**<sub>+17.7</sub> |
+| Qwen3-4B | Base | 66.6 | 23.1 | 19.2 | 17.3 | 86.9 | 51.6 | 68.6 | 47.6 |
+| Qwen3-4B | OPSD | 72.7 | 27.5 | 25.8 | 24.0 | 88.8 | 52.4 | 70.5 | 51.7 |
+| Qwen3-4B | TRA | **95.0**<sub>+28.4</sub> | **67.1**<sub>+44.0</sub> | **61.0**<sub>+41.9</sub> | **61.7**<sub>+44.4</sub> | **95.8**<sub>+8.9</sub> | **67.0**<sub>+15.4</sub> | **75.0**<sub>+6.4</sub> | **74.7**<sub>+27.0</sub> |
+| Qwen3-8B | Base | 69.7 | 27.1 | 19.4 | 15.0 | 87.3 | 55.8 | 73.9 | 49.7 |
+| Qwen3-8B | OPSD | 82.5 | 48.5 | 37.9 | 37.9 | 92.6 | 59.2 | 76.5 | 62.2 |
+| Qwen3-8B | TRA | **95.3**<sub>+25.6</sub> | **73.8**<sub>+46.7</sub> | **60.4**<sub>+41.0</sub> | **63.1**<sub>+48.1</sub> | **96.1**<sub>+8.7</sub> | **66.6**<sub>+10.9</sub> | **79.4**<sub>+5.5</sub> | **76.4**<sub>+26.7</sub> |
+
+TRA outperforms Base and OPSD in **all 21 model–benchmark comparisons**. Its mean Avg@16 exceeds OPSD by **16.6, 23.0, and 14.2 percentage points** for the three model sizes. Although trained only on mathematical problems from OpenThoughts-114k, TRA also improves scientific and logical reasoning.
+
+**Evaluation protocol.** We evaluate the selected best-performing checkpoints of OPSD and TRA using question-only prompts. Both student and teacher operate in **non-thinking mode** throughout training and evaluation. Each problem receives **16 sampled responses**, using `temperature: 0.6`, `top_p: 0.95`, and a maximum response length of **32,768 tokens**. Avg@16 is the mean accuracy over these responses; Pass@16 instead counts a problem as solved if at least one response is correct. For benchmarks with more than 200 examples, 200 are sampled uniformly at random. Mean is the unweighted average across the seven benchmarks.
 
 ## Method
 
@@ -131,18 +157,26 @@ The Controller schedules batches and adapter versions. Actors generate student t
 
 ## Authors and license
 
-Paper authors: **QiangQiang He**, **Jin Li**, **Mingxuan Du**, and **Benfeng Xu**. QiangQiang He and Jin Li contributed equally.
+Paper authors: **Qiangqiang He**, **Jin Li**, **Mingxuan Du**, and **Benfeng Xu**. Qiangqiang He and Jin Li contributed equally.
 
-Code author and maintainer: **QiangQiang He** · [qqh@smail.nju.edu.cn](mailto:qqh@smail.nju.edu.cn).
+Code author and maintainer: **Qiangqiang He** · [qqh@smail.nju.edu.cn](mailto:qqh@smail.nju.edu.cn).
 
 The training runtime is adapted from FrugalOPL. Code is released under the [Apache License 2.0](LICENSE); see [AUTHORS](AUTHORS) and [NOTICE](NOTICE).
 
+## Paper
+
+The paper has been **submitted to arXiv**. The public paper link and citation will be added once the arXiv identifier is available. The results and figures above follow the submitted version.
+
 ## Community
 
-The arXiv, Hugging Face, and GitHub Discussions links will be added here. Discussions will cover the method, experiments, and reproduction.
+Discuss the method, experiments, and reproduction in [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) or the WeChat group below. The Hugging Face link will be added when available.
 
 ### WeChat group
 
-![WeChat group QR code placeholder](pictures/wechat_qr_placeholder.svg)
+Scan the code to join **TRA | 后训练交流群** for discussion of TRA and post-training research.
 
-*QR code placeholder; the group code will be added here.*
+<p align="center">
+  <img src="pictures/wechat_group_qr.jpg" width="420" alt="WeChat QR code for the TRA post-training discussion group.">
+</p>
+
+The supplied QR code is valid **before December 6, 2026**. If it expires, please contact [Qiangqiang He](mailto:qqh@smail.nju.edu.cn) for an updated invitation.

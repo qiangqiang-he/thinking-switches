@@ -1,15 +1,15 @@
 # Thinking Switches
 
-[![arXiv: coming soon](pictures/badge_arxiv.svg)](#交流讨论)
+[![arXiv: 已投稿](pictures/badge_arxiv.svg)](#论文)
 [![Hugging Face: coming soon](pictures/badge_huggingface.svg)](#交流讨论)
-[![WeChat: coming soon](pictures/badge_wechat.svg)](#微信群)
-[![GitHub Discussions: coming soon](pictures/badge_discussions.svg)](#交流讨论)
+[![WeChat: 加入群聊](pictures/badge_wechat.svg)](#微信群)
+[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/thinking-switches/discussions)
 
 **Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along**
 
 **特权教师从来不是在传授知识：它们一直都是思考开关**
 
-QiangQiang He\*、Jin Li\*、Mingxuan Du、Benfeng Xu
+Qiangqiang He\*、Jin Li\*、Mingxuan Du、Benfeng Xu
 
 \* 同等贡献。
 
@@ -29,15 +29,41 @@ On-Policy Self-Distillation（OPSD）通常被理解为：教师看到额外解�
 - **反转对齐可以激活推理。** TRA 显式构造反向目标，提高学生相对教师更偏好的 token 的目标概率。在 Qwen3-1.7B、Qwen3-4B 和 Qwen3-8B 上，远离拥有解答的教师会增加推理长度并提升推理性能。这一干预直接验证了思考调节机制。
 - **这一现象不依赖相关解答知识。** 从不相关训练题目采样的解答同样可以带来推理扩展和性能收益。相关与不相关解答引起的 token 似然变化方向也高度一致，尤其体现在探索、反思类表达上。这些观察将收益与推理行为的改变联系起来，而非目标题目解答知识的传递。
 - **答案特权通过答案一致性调节思考。** 特权答案与学生生成的答案匹配时，远离教师会增加思考；不匹配时，远离教师则会减少思考。“匹配”与“正确”是不同概念。这解释了为何答案特权与解答特权可能产生不同效果。
+- **更强的教师也会受到影响。** 使用 Qwen3-4B-Instruct-2507 教导 Qwen3-1.7B 时，加入特权解答使七个基准上的平均 Avg@16 从 53.6% 降至 51.2%。即使教师显著强于学生，特权信息仍会抑制推理。
 - **思考更多并不总是更好。** 反转强度控制推理扩展的程度。过度扩展可能耗尽固定生成预算、截断最终答案，因此有效的思考调节需要同时考虑推理性能与回复长度。
 
 论文中的学生和教师均使用 **non-thinking 模式**。更长的推理通过训练产生，实验全程没有开启模型显式的 thinking 模式。
 
-### AIME24 实验结果
+## 实验结果
 
-![Qwen3-1.7B、Qwen3-4B 和 Qwen3-8B 在 AIME24 上的 Avg@16 与平均回复长度。](pictures/aime24_results.svg)
+### AIME24 性能与推理长度
 
-在 AIME24 上，TRA 在 Qwen3-1.7B、Qwen3-4B 和 Qwen3-8B 上的 Avg@16 分别达到 **39.6%、65.8% 和 73.3%**，较基础模型分别提升 **25.8、42.7 和 46.8 个百分点**。评测每题采样 16 个回复，**最大回复长度为 32,768 tokens**。如上图所示，推理性能提升的同时，推理长度也显著增长。
+<p align="center">
+  <img src="pictures/aime24_results.svg" width="62%" alt="AIME24 Avg@16：与 Base、OPSD、RLCSD、RLSD、PreSO 和 DualOPSD 的对比。">
+  <img src="pictures/aime24_reasoning_length.svg" width="36%" alt="Base、OPSD 和 TRA 在 AIME24 上的平均推理长度。">
+</p>
+
+上图对应 arXiv 投稿版的图 1。TRA 在 Qwen3-1.7B、Qwen3-4B 和 Qwen3-8B 上的 AIME24 Avg@16 分别达到 **41.0%、67.1% 和 73.8%**，超过全部对比方法。在 **32,768-token 回复上限**下，平均推理长度分别增长至基础模型的 **5.58、3.75 和 3.80 倍**。
+
+### 七个推理基准上的 Avg@16
+
+下表完整对应 **arXiv 投稿版正文的表 4**。分数为 Avg@16（%），**粗体**表示同一模型规模下的最优结果，下标表示相对 Base 的提升（百分点）。分数与增益按论文分别四舍五入。
+
+| 模型 | 方法 | AMC23 | AIME24 | AIME25 | AIME26 | MATH-500 | SciBench | LogiQA2.0 | Mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-1.7B | Base | 46.7 | 14.4 | 6.9 | 8.8 | 76.6 | 37.5 | 58.5 | 35.6 |
+| Qwen3-1.7B | OPSD | 49.8 | 18.3 | 15.6 | 16.9 | 78.6 | 20.6 | 57.2 | 36.7 |
+| Qwen3-1.7B | TRA | **70.6**<sub>+23.9</sub> | **41.0**<sub>+26.7</sub> | **31.3**<sub>+24.4</sub> | **31.3**<sub>+22.5</sub> | **90.1**<sub>+13.5</sub> | **48.6**<sub>+11.0</sub> | **60.4**<sub>+1.8</sub> | **53.3**<sub>+17.7</sub> |
+| Qwen3-4B | Base | 66.6 | 23.1 | 19.2 | 17.3 | 86.9 | 51.6 | 68.6 | 47.6 |
+| Qwen3-4B | OPSD | 72.7 | 27.5 | 25.8 | 24.0 | 88.8 | 52.4 | 70.5 | 51.7 |
+| Qwen3-4B | TRA | **95.0**<sub>+28.4</sub> | **67.1**<sub>+44.0</sub> | **61.0**<sub>+41.9</sub> | **61.7**<sub>+44.4</sub> | **95.8**<sub>+8.9</sub> | **67.0**<sub>+15.4</sub> | **75.0**<sub>+6.4</sub> | **74.7**<sub>+27.0</sub> |
+| Qwen3-8B | Base | 69.7 | 27.1 | 19.4 | 15.0 | 87.3 | 55.8 | 73.9 | 49.7 |
+| Qwen3-8B | OPSD | 82.5 | 48.5 | 37.9 | 37.9 | 92.6 | 59.2 | 76.5 | 62.2 |
+| Qwen3-8B | TRA | **95.3**<sub>+25.6</sub> | **73.8**<sub>+46.7</sub> | **60.4**<sub>+41.0</sub> | **63.1**<sub>+48.1</sub> | **96.1**<sub>+8.7</sub> | **66.6**<sub>+10.9</sub> | **79.4**<sub>+5.5</sub> | **76.4**<sub>+26.7</sub> |
+
+TRA 在全部 **21 个模型与基准组合**上均超过 Base 和 OPSD，三个模型规模的平均 Avg@16 较 OPSD 分别提升 **16.6、23.0 和 14.2 个百分点**。模型仅使用 OpenThoughts-114k 中的数学题训练，但收益也延伸到了科学与逻辑推理。
+
+**评测协议。** OPSD 与 TRA 均选取各自表现最好的检查点，评测 prompt 仅包含题目。学生和教师在训练、评测中始终使用 **non-thinking 模式**。每题采样 **16 个回复**，使用 `temperature: 0.6`、`top_p: 0.95`，最大回复长度为 **32,768 tokens**。Avg@16 是这些回复的平均准确率；Pass@16 则统计至少一个回复正确的题目比例。超过 200 个样本的基准均匀随机抽取 200 个样本；Mean 为七个基准分数的算术平均。
 
 ## 方法
 
@@ -133,18 +159,26 @@ Controller 管理 batch 调度和 adapter 版本；Actor 使用 vLLM 生成学�
 
 ## 作者与许可
 
-论文作者：**QiangQiang He**、**Jin Li**、**Mingxuan Du** 和 **Benfeng Xu**。QiangQiang He 与 Jin Li 为共同第一作者。
+论文作者：**Qiangqiang He**、**Jin Li**、**Mingxuan Du** 和 **Benfeng Xu**。Qiangqiang He 与 Jin Li 为共同第一作者。
 
-代码作者与维护者：**QiangQiang He** · [qqh@smail.nju.edu.cn](mailto:qqh@smail.nju.edu.cn)。
+代码作者与维护者：**Qiangqiang He** · [qqh@smail.nju.edu.cn](mailto:qqh@smail.nju.edu.cn)。
 
 训练运行框架改编自 FrugalOPL。代码采用 [Apache License 2.0](LICENSE)，作者与声明见 [AUTHORS](AUTHORS) 和 [NOTICE](NOTICE)。
 
+## 论文
+
+论文已**提交至 arXiv**，公开论文链接与引用信息将在获得 arXiv 编号后补充。上方结果与图片均按本次投稿版更新。
+
 ## 交流讨论
 
-arXiv、Hugging Face 和 GitHub Discussions 链接将在此补充。欢迎交流方法、实验与复现问题。
+欢迎通过 [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) 或下方微信群交流方法、实验与复现问题。Hugging Face 链接将在后续补充。
 
 ### 微信群
 
-![微信群二维码占位图](pictures/wechat_qr_placeholder.svg)
+扫描下方二维码加入 **TRA | 后训练交流群**，交流 TRA 与后训练相关研究。
 
-*二维码占位图，后续替换为实际群二维码。*
+<p align="center">
+  <img src="pictures/wechat_group_qr.jpg" width="420" alt="TRA 后训练交流群的微信群二维码。">
+</p>
+
+本次二维码有效期为 **2026 年 12 月 6 日前**。若二维码失效，请联系 [Qiangqiang He](mailto:qqh@smail.nju.edu.cn) 获取新的入群邀请。
