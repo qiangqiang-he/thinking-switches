@@ -131,7 +131,12 @@ class Learner:
         with self.model.disable_adapter(), torch.no_grad():
             teacher_hidden = hidden(teacher_ids).detach()
         self.model.train()
-        student_hidden = hidden(torch.as_tensor(prompt, device=self.device).unsqueeze(0))
+        offload = self.config["learner"]["execution"].get("activation_offload", False)
+        storage = (
+            torch.autograd.graph.save_on_cpu(pin_memory=self.device.type == "cuda") if offload else nullcontext()
+        )
+        with storage:
+            student_hidden = hidden(torch.as_tensor(prompt, device=self.device).unsqueeze(0))
         head = self.model.get_output_embeddings()
         metadata = {}
 

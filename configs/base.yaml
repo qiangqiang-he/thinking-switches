@@ -80,6 +80,7 @@ learner:
   max_sequence_length: 16384
   execution:
     gradient_checkpointing: true
+    activation_offload: false
     clip_grad_norm: 0.1
   optimizer:
     type: adamw
