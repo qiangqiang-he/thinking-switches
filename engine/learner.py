@@ -132,20 +132,29 @@ class Learner:
             teacher_hidden = hidden(teacher_ids).detach()
         self.model.train()
         student_hidden = hidden(torch.as_tensor(prompt, device=self.device).unsqueeze(0))
-        batch = {"response_mask": torch.ones_like(response, dtype=torch.bool)}
         head = self.model.get_output_embeddings()
         metadata = {}
 
         def loss(student, teacher):
+            batch = {"response_mask": torch.ones(student.shape[:2], dtype=torch.bool, device=self.device)}
             with self.model.disable_adapter(), torch.no_grad():
                 teacher_logits = head(teacher)
             result = self.plugin.compute_objective(batch, head(student), teacher_logits)
             metadata.update(metrics=result.metrics, update=result.requires_optimizer_step)
             return result.objective
 
-        objective = checkpoint(loss, student_hidden, teacher_hidden, use_reentrant=False)
+        objective, metrics, update = 0.0, {}, False
+        # Keep vocabulary-sized intermediates bounded without changing token weighting.
+        for student, teacher in zip(
+            student_hidden.split(256, dim=1), teacher_hidden.split(256, dim=1), strict=True
+        ):
+            weight = student.shape[1] / response.numel()
+            objective = objective + checkpoint(loss, student, teacher, use_reentrant=False) * weight
+            for name, value in metadata["metrics"].items():
+                metrics[name] = metrics.get(name, 0.0) + value * weight
+            update = update or metadata["update"]
         return ObjectiveResult(
-            objective, metadata["metrics"], response.numel(), requires_optimizer_step=metadata["update"]
+            objective, metrics, response.numel(), requires_optimizer_step=update
         )
 
     def process_training_batch(self, signals):
