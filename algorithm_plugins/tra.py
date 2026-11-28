@@ -12,29 +12,26 @@ from .privileged import PrivilegedAlgorithm
 
 
 class TRAPlugin(PrivilegedAlgorithm):
-    """Fit detached p * (p/q)^n targets on plausible Student support."""
+    """Fit detached p * (p/q)^n targets on Student top-k support."""
 
     def __init__(self, *, tokenizer, runtime):
         super().__init__(tokenizer=tokenizer, runtime=runtime)
-        self._fraction = runtime.algorithm.get("tra_plausible_fraction", 0.01)
         self._power = runtime.algorithm.get("tra_ratio_power", 1.0)
         self._alpha = runtime.algorithm.get("tra_loss_alpha", 1.0)
         for name, value in (
-            ("tra_plausible_fraction", self._fraction),
             ("tra_ratio_power", self._power),
             ("tra_loss_alpha", self._alpha),
         ):
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
                 raise ValueError(f"{name} must be a finite real number.")
-        if not 0 < self._fraction <= 1 or not 0 <= self._alpha <= 1:
-            raise ValueError("tra_plausible_fraction must be in (0,1] and tra_loss_alpha in [0,1].")
+        if not 0 <= self._alpha <= 1:
+            raise ValueError("tra_loss_alpha must be in [0,1].")
 
     def compute_objective(self, batch, student_logits, teacher_logits):
         values = ratio_kl_scores(
             student_logits,
             teacher_logits,
             temperature=self._temperature,
-            plausible_fraction=self._fraction,
             ratio_power=self._power,
             top_k=self._top_k,
         )
@@ -51,7 +48,6 @@ class TRAPlugin(PrivilegedAlgorithm):
         return {
             **super().training_state_dict(),
             "algorithm": "TRA",
-            "plausible_fraction": self._fraction,
             "ratio_power": self._power,
             "loss_alpha": self._alpha,
         }

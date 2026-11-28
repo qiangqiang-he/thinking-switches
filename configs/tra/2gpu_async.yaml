@@ -19,6 +19,5 @@ algorithm:
   algo_name: TRA
   privileged: true
   privilege: solution
-  tra_plausible_fraction: 0.01
   tra_ratio_power: 1.0
   tra_loss_alpha: 1.0

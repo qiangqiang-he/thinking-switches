@@ -1,6 +1,6 @@
 # Copyright 2026 QiangQiang He <qqh@smail.nju.edu.cn>
 # SPDX-License-Identifier: Apache-2.0
-"""Detached p * (p/q)^n targets on Student top-k with plausible filtering."""
+"""Detached p * (p/q)^n targets on the full Student top-k support."""
 
 from __future__ import annotations
 
@@ -10,32 +10,18 @@ import torch
 
 from utils.topk_kl import DEFAULT_KL_TOP_K, student_topk_logits
 
-RATIO_KEYS = (
-    "ratio_kl_loss",
-    "teacher_forward_kl",
-    "student_entropy_nats",
-    "teacher_entropy_nats",
-    "target_entropy_nats",
-    "target_max_probability",
-    "target_mass_error",
-    "plausible_vocabulary_fraction",
-)
-
 
 def ratio_kl_scores(
     student_logits,
     teacher_logits,
     *,
     temperature=1.0,
-    plausible_fraction=0.1,
     top_k=DEFAULT_KL_TOP_K,
     ratio_power=1.0,
 ):
-    """KL(stopgrad(normalize(p * (p/q)^ratio_power * support)) || p)."""
+    """KL(stopgrad(normalize(p * (p/q)^ratio_power)) || p) on Student top-k."""
     if not math.isfinite(temperature) or temperature <= 0:
         raise ValueError("ratio_temperature must be positive and finite.")
-    if not math.isfinite(plausible_fraction) or not 0 < plausible_fraction <= 1:
-        raise ValueError("ratio_plausible_fraction must lie in (0, 1].")
     if (
         isinstance(ratio_power, bool)
         or not isinstance(ratio_power, (int, float))
@@ -47,10 +33,7 @@ def ratio_kl_scores(
     log_p = (student_logits.to(dtype) / temperature).log_softmax(-1)
     with torch.no_grad():
         log_q = (teacher_logits.to(dtype) / temperature).log_softmax(-1)
-        support = log_p >= log_p.amax(-1, keepdim=True) + math.log(plausible_fraction)
-        target = (
-            ((1 + ratio_power) * log_p - ratio_power * log_q).masked_fill(~support, -torch.inf).softmax(-1)
-        )
+        target = ((1 + ratio_power) * log_p - ratio_power * log_q).softmax(-1)
         target_xlogx = torch.special.xlogy(target, target).sum(-1)
     loss = target_xlogx - (target * log_p).sum(-1)
     with torch.no_grad():
@@ -62,6 +45,5 @@ def ratio_kl_scores(
             "target_entropy_nats": -target_xlogx,
             "target_max_probability": target.amax(-1),
             "target_mass_error": (target.sum(-1) - 1).abs(),
-            "plausible_vocabulary_fraction": support.to(dtype).mean(-1),
         }
     return {"ratio_kl_loss": loss, **metrics}

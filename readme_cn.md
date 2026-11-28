@@ -12,6 +12,8 @@ QiangQiang He\*、Jin Li\*、Mingxuan Du、Benfeng Xu
 
 本项目是 **Teacher Reversal Alignment（TRA，教师反向对齐）** 的官方实现，同时提供特权 **Forward KL（FKL，前向 KL）** 作为对齐基线，支持 LoRA 训练与离线评测。
 
+**本项目默认且仅支持 LoRA 训练，冻结基础模型参数，只更新 adapter；不支持全参数微调。**
+
 ![特权教师调节推理行为：靠近拥有解答的教师减少思考，远离教师增加思考。](pictures/thinking_switches.png)
 
 ## 为什么是“思考开关”？
@@ -44,12 +46,12 @@ $$
 
 其中 $\mathrm{sg}$ 表示停止梯度。当 $n=1$ 时，目标分布正比于 $p_t^2/q_t$。FKL 则直接最小化 $D_{\mathrm{KL}}(\mathrm{sg}(q_t)\,\|\,p_t)$。两种算法都使用**带特权上下文的冻结基础模型作为教师**，只更新学生的 LoRA adapter。
 
-实现中，分布在学生选出的 top-512 词表支持集上计算。TRA 还会筛选目标 token：其学生概率至少达到最大概率的 `tra_plausible_fraction` 倍。主要参数如下：
+实现中，学生与教师分布均在学生选出的 top-k 词表支持集上计算，默认 `algorithm.kl_top_k: 512`。TRA 在整个支持集上归一化反向目标，不进行额外的概率阈值筛选。主要参数如下：
 
 | 配置项 | 默认值 | 含义 |
 | --- | --- | --- |
+| `algorithm.kl_top_k` | `512` | TRA 和 FKL 使用的学生词表支持集大小 |
 | `algorithm.tra_ratio_power` | `1.0` | 反转强度 $n$ |
-| `algorithm.tra_plausible_fraction` | `0.01` | 合理 token 的筛选阈值 |
 | `algorithm.tra_loss_alpha` | `1.0` | 损失系数 |
 
 ![反转强度 n=1 与 n=0.1 时 TRA 的训练动态，包括 KL、回复长度、Avg@16 和 Pass@16。](pictures/tra_training_dynamics.png)

@@ -10,6 +10,8 @@ QiangQiang He\*, Jin Li\*, Mingxuan Du, Benfeng Xu
 
 Official implementation of **Teacher Reversal Alignment (TRA)**, with privileged **Forward KL (FKL)** as an alignment baseline. The repository supports LoRA training and offline evaluation.
 
+**LoRA is the default and only supported training method. Base-model parameters remain frozen; only adapters are updated. Full-parameter fine-tuning is not supported.**
+
 ![Privileged teachers regulate reasoning: moving toward a solution-privileged teacher reduces thinking, while moving away increases it.](pictures/thinking_switches.png)
 
 ## Why thinking switches?
@@ -42,12 +44,12 @@ $$
 
 Here $\mathrm{sg}$ denotes stop-gradient. At $n=1$, the target is proportional to $p_t^2/q_t$. FKL instead minimizes $D_{\mathrm{KL}}(\mathrm{sg}(q_t)\,\|\,p_t)$ directly. Both algorithms use a **frozen privileged base model as teacher** and update only the student's LoRA adapter.
 
-The implementation computes distributions on the student's top-512 vocabulary support. TRA additionally filters its target to tokens with student probability at least `tra_plausible_fraction` times the maximum. The main TRA settings are:
+The implementation computes student and teacher distributions on the student's top-k vocabulary support (`algorithm.kl_top_k: 512` by default). TRA normalizes the reversed target over this entire support, with no additional probability threshold. The main settings are:
 
 | Configuration key | Default | Meaning |
 | --- | --- | --- |
+| `algorithm.kl_top_k` | `512` | Student-selected vocabulary support size for TRA and FKL |
 | `algorithm.tra_ratio_power` | `1.0` | Reversal strength $n$ |
-| `algorithm.tra_plausible_fraction` | `0.01` | Plausible-token threshold |
 | `algorithm.tra_loss_alpha` | `1.0` | Loss multiplier |
 
 ![TRA training dynamics: reversal strengths n=1 and n=0.1, including KL, response length, Avg@16, and Pass@16.](pictures/tra_training_dynamics.png)
