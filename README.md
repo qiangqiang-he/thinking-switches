@@ -52,7 +52,9 @@ The implementation computes distributions on the student's top-512 vocabulary su
 
 ![TRA training dynamics: reversal strengths n=1 and n=0.1, including KL, response length, Avg@16, and Pass@16.](pictures/tra_training_dynamics.png)
 
-The paper studies both $n=1$ and $n=0.1$; shipped TRA profiles default to `1.0`. Use `tra_ratio_power: 0.1` for weaker reversal. Excessive reasoning can exhaust the generation budget and truncate answers, so compare checkpoints using accuracy, response length, and truncation rate together.
+The paper studies both $n=1$ and $n=0.1$; shipped TRA profiles default to `1.0`. Use `tra_ratio_power: 0.1` for weaker reversal.
+
+**TRA's reasoning length expands very rapidly. In practice, training can be limited to just 30 optimization steps by setting `controller.max_steps: 30`.** Excessive reasoning can exhaust the generation budget and truncate answers, so compare checkpoints using accuracy, response length, and truncation rate together.
 
 ## Installation
 
@@ -89,6 +91,8 @@ Evaluation requires `question` and `answer`; `solution` is used for solution-bas
 
 ### GPU profiles
 
+With LoRA, **Qwen3-1.7B and Qwen3-4B can be trained effectively on two NVIDIA RTX 4090 GPUs**, and **Qwen3-8B can be trained effectively on two NVIDIA RTX 5090 GPUs**. Use a 2-GPU profile and set `run.policy.model_name_or_path` to the desired model.
+
 Both algorithms have 2-, 4-, and 8-GPU configurations, inheriting shared settings from [configs/base.yaml](configs/base.yaml).
 
 | GPUs | Example model | Asynchronous | Colocated |
@@ -113,6 +117,7 @@ run:
   policy:
     model_name_or_path: /path/to/base_model
 controller:
+  max_steps: 30
   data:
     train:
       name: train
@@ -172,7 +177,7 @@ Matching refers to the **student's generated answer**, independently of its corr
 | Responses per question | 8 | 8 by default; use 16 for Avg@16 |
 | Explicit thinking mode | Disabled | Disabled |
 
-Training defaults to **32 questions × 8 responses = 256 rollouts per global batch**, 100 optimization steps, BF16, learning rate `5e-6`, and LoRA **rank 64 / alpha 128**. Base-model parameters stay frozen. The teacher remains fixed throughout training. Training-time evaluation runs before training and every 10 steps by default.
+Training defaults to **32 questions × 8 responses = 256 rollouts per global batch**, BF16, learning rate `5e-6`, and LoRA **rank 64 / alpha 128**. The shared configuration sets a limit of 100 optimization steps; the practical TRA example above overrides it to **30 steps**. Base-model parameters stay frozen. The teacher remains fixed throughout training. Training-time evaluation runs before training and every 10 steps by default.
 
 The training prompt budget is 8,192 tokens, including privileged context for the teacher; Learner sequence length is 16,384. Actor context length is 40,960 to accommodate the evaluation prompt plus a 32,768-token response. These response limits exclude prompt tokens.
 

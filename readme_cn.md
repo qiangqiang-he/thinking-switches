@@ -54,7 +54,9 @@ $$
 
 ![反转强度 n=1 与 n=0.1 时 TRA 的训练动态，包括 KL、回复长度、Avg@16 和 Pass@16。](pictures/tra_training_dynamics.png)
 
-论文研究了 $n=1$ 和 $n=0.1$ 两种设置；仓库中的 TRA 配置默认使用 `1.0`。需要减弱反转强度时，可设为 `tra_ratio_power: 0.1`。过度推理可能耗尽生成预算、截断最终答案，因此比较检查点时应同时观察准确率、回复长度和截断率。
+论文研究了 $n=1$ 和 $n=0.1$ 两种设置；仓库中的 TRA 配置默认使用 `1.0`。需要减弱反转强度时，可设为 `tra_ratio_power: 0.1`。
+
+**TRA 的推理长度膨胀极快，实际训练可以只运行 30 个优化步，设置 `controller.max_steps: 30` 即可。** 过度推理可能耗尽生成预算、截断最终答案，因此比较检查点时应同时观察准确率、回复长度和截断率。
 
 ## 环境安装
 
@@ -91,6 +93,8 @@ source .venv/bin/activate
 
 ### GPU 配置
 
+采用 LoRA 时，**Qwen3-1.7B 和 Qwen3-4B 均可在双卡 NVIDIA RTX 4090 上有效训练**，**Qwen3-8B 可在双卡 NVIDIA RTX 5090 上有效训练**。选择双卡配置，并通过 `run.policy.model_name_or_path` 指定相应模型即可。
+
 两种算法均提供双卡、四卡和八卡配置，共享设置继承自 [configs/base.yaml](configs/base.yaml)。
 
 | GPU 数量 | 示例模型 | 异步模式 | 共卡模式 |
@@ -115,6 +119,7 @@ run:
   policy:
     model_name_or_path: /path/to/base_model
 controller:
+  max_steps: 30
   data:
     train:
       name: train
@@ -174,7 +179,7 @@ bash scripts/start_train.sh --no-tmux configs/my_train.yaml
 | 每题回复数量 | 8 | 默认 8；Avg@16 使用 16 |
 | 显式 thinking 模式 | 关闭 | 关闭 |
 
-训练默认每个全局 batch 为 **32 道题 × 每题 8 个回复 = 256 条 rollout**，训练 100 个优化步，使用 BF16、`5e-6` 学习率及 **rank 64 / alpha 128** 的 LoRA。基础模型参数保持冻结，教师在训练过程中固定不更新。默认在训练前和每 10 步执行一次训练内评测。
+训练默认每个全局 batch 为 **32 道题 × 每题 8 个回复 = 256 条 rollout**，使用 BF16、`5e-6` 学习率及 **rank 64 / alpha 128** 的 LoRA。共享配置的优化步数上限为 100；上面的 TRA 实用配置示例将其覆盖为 **30 步**。基础模型参数保持冻结，教师在训练过程中固定不更新。默认在训练前和每 10 步执行一次训练内评测。
 
 训练 prompt 预算为 8,192 tokens，教师侧包括特权上下文；Learner 总序列长度为 16,384。Actor 上下文长度为 40,960，可容纳评测 prompt 和 32,768-token 回复。上述最大回复长度均不包含 prompt tokens。
 
