@@ -1,0 +1,42 @@
+# Copyright 2026 QiangQiang He <qqh@smail.nju.edu.cn>
+# SPDX-License-Identifier: Apache-2.0
+run:
+  output_dir: outputs/eval
+  seed: 42
+
+model:
+  base_model_path: models/Qwen3-1.7B
+  lora_path: null  # Set to a PEFT adapter directory; null evaluates the base model.
+  max_lora_rank: 64
+  dtype: bfloat16
+  trust_remote_code: false
+
+datasets:
+  # JSON/JSONL records contain question and answer. k is the replies per question.
+  - name: sample
+    path: data/sample.json
+    k: 8
+    max_examples: null
+
+prompt:
+  template: MATH_PROMPT
+  enable_thinking: false
+  max_length: 8192
+
+generation:
+  max_response_length: 32768
+  temperature: 0.6
+  top_p: 0.95
+  top_k: -1
+
+engine:
+  gpu_ids: [0]  # Independent data-parallel replicas; use [0, 1] for two GPUs.
+  tensor_parallel_size: 1
+  enforce_eager: false
+  max_model_len: 40960
+  gpu_memory_utilization: 0.75
+  max_num_seqs: 16
+  max_num_batched_tokens: 4096
+  enable_chunked_prefill: true
+  compilation_config:
+    cudagraph_capture_sizes: [1, 2, 4, 8, 16]

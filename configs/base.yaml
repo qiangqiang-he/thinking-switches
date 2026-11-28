@@ -1,0 +1,109 @@
+# Copyright 2026 QiangQiang He <qqh@smail.nju.edu.cn>
+# SPDX-License-Identifier: Apache-2.0
+eval_interval: 10
+run:
+  seed: 42
+  prompts:
+    train: MATH_PROMPT
+    evaluation: MATH_PROMPT
+  storage:
+    output_root: outputs
+  swanlab:
+    enabled: false
+    project: thinking-switches
+    workspace: null
+    public: false
+    mode: online
+  policy:
+    model_name_or_path: models/Qwen3-1.7B
+    dtype: bfloat16
+    trust_remote_code: false
+    lora:
+      enabled: true
+      rank: 64
+      alpha: 128
+      dropout: 0.0
+      target_modules:
+      - q_proj
+      - k_proj
+      - v_proj
+      - o_proj
+      - gate_proj
+      - up_proj
+      - down_proj
+controller:
+  max_steps: 100
+  max_inflight_batches: 1
+  train_prompt_batch_size: 32
+  data:
+    train:
+      name: train
+      path: data/sample.json
+    eval:
+    - name: sample
+      path: data/sample.json
+    max_prompt_length: 8192
+    max_response_length: 8192
+actor:
+  engine:
+    tensor_parallel_size: 1
+    enforce_eager: false
+    max_model_len: 40960
+    gpu_memory_utilization: 0.75
+    max_num_seqs: 16
+    max_num_batched_tokens: 4096
+    enable_chunked_prefill: true
+    compilation_config:
+      cudagraph_capture_sizes:
+      - 1
+      - 2
+      - 4
+      - 8
+      - 16
+  lora:
+    enabled: true
+    max_rank: 64
+  evaluation:
+    enabled: true
+    before_training: true
+    max_examples: null
+    rollouts_per_batch: 64
+    rollouts_per_prompt: 8
+    save_rollouts: true
+    generation:
+      temperature: 0.6
+      top_p: 0.95
+      top_k: -1
+      max_response_length: 32768
+      seed: 42
+learner:
+  max_sequence_length: 16384
+  execution:
+    gradient_checkpointing: true
+    clip_grad_norm: 0.1
+  optimizer:
+    type: adamw
+    lr: 5.0e-06
+    betas:
+    - 0.9
+    - 0.999
+    eps: 1.0e-08
+    weight_decay: 0.0
+  checkpoint:
+    max_keep: 2
+algorithm:
+  privileged: true
+  privilege: solution
+  kl_top_k: 512
+  loss_aggregation: token
+  enable_thinking: false
+  teacher_sync_interval: -1
+  kl_temperature: 1.0
+  kl_token_clip: null
+  training_sampling:
+    temperature: 1.0
+    top_p: 1.0
+    top_k: -1
+    max_tokens: 8192
+    n: 8
+    seed: 42

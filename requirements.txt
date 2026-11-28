@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cu129
+torch==2.10.0+cu129
+vllm==0.19.1
+transformers==5.9.0
+peft==0.21.0
+accelerate==1.15.0
+numpy==2.2.6
+PyYAML==6.0.2
+safetensors==0.5.3
+math-verify==0.7.0
+swanlab==0.10.4

@@ -1,0 +1,23 @@
+# Copyright 2026 QiangQiang He <qqh@smail.nju.edu.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Privilege: solution | mismatched_solution | answer | matched_answer | mismatched_answer
+extends: ../base.yaml
+run:
+  name: fkl_4gpu_async
+  policy:
+    model_name_or_path: models/Qwen3-4B
+controller:
+  max_inflight_batches: 4
+actor:
+  gpu_ids:
+  - 0
+  - 1
+learner:
+  gpu_ids:
+  - 2
+  - 3
+algorithm:
+  plugin: FKLPlugin
+  algo_name: FKL
+  privileged: true
+  privilege: solution

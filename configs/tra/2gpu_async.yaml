@@ -1,0 +1,24 @@
+# Copyright 2026 QiangQiang He <qqh@smail.nju.edu.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Privilege: solution | mismatched_solution | answer | matched_answer | mismatched_answer
+extends: ../base.yaml
+run:
+  name: tra_2gpu_async
+  policy:
+    model_name_or_path: models/Qwen3-1.7B
+controller:
+  max_inflight_batches: 4
+actor:
+  gpu_ids:
+  - 0
+learner:
+  gpu_ids:
+  - 1
+algorithm:
+  plugin: TRAPlugin
+  algo_name: TRA
+  privileged: true
+  privilege: solution
+  tra_plausible_fraction: 0.01
+  tra_ratio_power: 1.0
+  tra_loss_alpha: 1.0

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.env.*
+!.env.example
+outputs/
+# Development validation is maintained in FrugalOPL/tests, outside this release repository.
+tests/
+models/
+data/*
+!data/sample.json
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+.pytest_cache/
+.ruff_cache/
+build/
+dist/

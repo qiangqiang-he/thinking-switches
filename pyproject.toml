@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=78", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thinking-switches"
+version = "0.1.0"
+description = "Privileged Teacher alignment with TRA and forward KL"
+requires-python = ">=3.11,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "AUTHORS"]
+authors = [{name = "QiangQiang He", email = "qqh@smail.nju.edu.cn"}]
+dependencies = ["torch>=2.10", "transformers==5.9.0", "peft==0.21.0", "PyYAML>=6", "numpy>=2", "safetensors>=0.5", "math-verify>=0.7", "swanlab>=0.10"]
+
+[project.optional-dependencies]
+gpu = ["vllm==0.19.1", "accelerate==1.15.0"]
+
+[project.urls]
+Repository = "https://github.com/qiangqiang-he/thinking-switches"
+
+[tool.setuptools.packages.find]
+include = ["engine*", "utils*", "algorithm_plugins*"]
+
+[tool.ruff]
+line-length = 110

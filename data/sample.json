@@ -1,0 +1,27 @@
+[
+  {
+    "question": "What is 2 + 3?",
+    "solution": "Adding 2 and 3 gives 5. The answer is \\boxed{5}.",
+    "answer": "5"
+  },
+  {
+    "question": "What is 7 minus 4?",
+    "solution": "Subtracting 4 from 7 leaves 3. The answer is \\boxed{3}.",
+    "answer": "3"
+  },
+  {
+    "question": "A box holds 4 rows of 3 apples. How many apples are there?",
+    "solution": "There are 4 times 3 apples, so \\boxed{12}.",
+    "answer": "12"
+  },
+  {
+    "question": "What is half of 18?",
+    "solution": "Divide 18 by 2 to obtain \\boxed{9}.",
+    "answer": "9"
+  },
+  {
+    "question": "What is the perimeter of a square with side length 6?",
+    "solution": "Four sides of length 6 give 4 times 6 = \\boxed{24}.",
+    "answer": "24"
+  }
+]
