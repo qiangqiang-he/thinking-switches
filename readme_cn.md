@@ -74,19 +74,13 @@ TRA 在全部 **21 个模型与基准组合**上均超过 Base 和 OPSD，三个
 
 ## 方法
 
-对于学生生成的轨迹，记学生在第 $t$ 个位置的下一 token 分布为 $p_t$，拥有特权上下文的冻结教师分布为 $q_t$。TRA 构造停止梯度的反向目标：
+TRA 通过一个简单的反向目标，让学生远离特权教师：
 
 $$
-r_{t,n}(v) = \frac{p_t(v)\left(p_t(v)/q_t(v)\right)^n}{\sum_u p_t(u)\left(p_t(u)/q_t(u)\right)^n}.
+r \propto p\left(\frac{p}{q}\right)^n
 $$
 
-$$
-\mathcal{L}_{\mathrm{TRA}} = \mathbb{E}\left[\frac{1}{T}\sum_{t=1}^{T}D_{\mathrm{KL}}\left(\mathrm{sg}(r_{t,n})\,\|\,p_t\right)\right].
-$$
-
-其中 $\mathrm{sg}$ 表示停止梯度。当 $n=1$ 时，目标分布正比于 $p_t^2/q_t$。FKL 则直接最小化 $D_{\mathrm{KL}}(\mathrm{sg}(q_t)\,\|\,p_t)$。两种算法都使用**带特权上下文的冻结基础模型作为教师**，只更新学生的 LoRA adapter。
-
-学生与教师分布均在学生选出的 top-k 词表支持集上计算，默认 `algorithm.kl_top_k: 512`。TRA 在整个支持集上归一化反向目标，不进行额外的概率阈值筛选。
+其中 $p$ 是学生分布，$q$ 是特权教师分布，$r$ 是反向目标，$n>0$ 控制反转强度。**这一目标会进一步增强学生相对教师更偏好的 token，让学生远离教师。** 详细推导与完整训练目标见论文。
 
 ![反转强度 n=1 与 n=0.1 时 TRA 的训练动态，包括 KL、回复长度、Avg@16 和 Pass@16。](pictures/tra_training_dynamics.svg)
 

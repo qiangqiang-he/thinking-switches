@@ -72,19 +72,13 @@ TRA outperforms Base and OPSD in **all 21 model–benchmark comparisons**. Its m
 
 ## Method
 
-For a student-generated trajectory, let $p_t$ be the student's next-token distribution and $q_t$ the frozen teacher's distribution with privileged context. TRA constructs a detached reversed target:
+TRA reverses alignment with the privileged teacher using a simple target:
 
 $$
-r_{t,n}(v) = \frac{p_t(v)\left(p_t(v)/q_t(v)\right)^n}{\sum_u p_t(u)\left(p_t(u)/q_t(u)\right)^n}.
+r \propto p\left(\frac{p}{q}\right)^n
 $$
 
-$$
-\mathcal{L}_{\mathrm{TRA}} = \mathbb{E}\left[\frac{1}{T}\sum_{t=1}^{T}D_{\mathrm{KL}}\left(\mathrm{sg}(r_{t,n})\,\|\,p_t\right)\right].
-$$
-
-Here $\mathrm{sg}$ denotes stop-gradient. At $n=1$, the target is proportional to $p_t^2/q_t$. FKL instead minimizes $D_{\mathrm{KL}}(\mathrm{sg}(q_t)\,\|\,p_t)$ directly. Both algorithms use a **frozen privileged base model as teacher** and update only the student's LoRA adapter.
-
-Student and teacher distributions are computed on the student's top-k vocabulary support (`algorithm.kl_top_k: 512` by default). TRA normalizes its reversed target over this entire support, with no additional probability threshold.
+Here $p$ is the student distribution, $q$ the privileged teacher distribution, $r$ the reversed target, and $n>0$ the reversal strength. **The target amplifies tokens the student prefers relative to the teacher, pushing the student away from the teacher.** See the paper for the derivation and full training objective.
 
 ![TRA training dynamics: reversal strengths n=1 and n=0.1, including KL, response length, Avg@16, and Pass@16.](pictures/tra_training_dynamics.svg)
 
