@@ -1,9 +1,9 @@
-# Thinking Switches
+# Teacher Reversal Alignment
 
 [![arXiv: submitted](pictures/badge_arxiv.svg)](#paper)
 [![Hugging Face: coming soon](pictures/badge_huggingface.svg)](#community)
 [![WeChat: join group](pictures/badge_wechat.svg)](#wechat-group)
-[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/thinking-switches/discussions)
+[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/teacher-reversal-alignment/discussions)
 
 **Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along**
 
@@ -111,8 +111,8 @@ Token-level analysis distinguishes two mechanisms. Privileged solutions suppress
 Use Linux, Python **3.11**, a CUDA-compatible NVIDIA driver, and `tmux`. Install the pinned dependencies with:
 
 ```bash
-git clone https://github.com/qiangqiang-he/thinking-switches.git
-cd thinking-switches
+git clone https://github.com/qiangqiang-he/teacher-reversal-alignment.git
+cd teacher-reversal-alignment
 bash scripts/setup_env.sh
 source .venv/bin/activate
 ```
@@ -170,7 +170,7 @@ The paper has been **submitted to arXiv**. The public paper link and citation wi
 
 ## Community
 
-Discuss the method, experiments, and reproduction in [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) or the WeChat group below. The Hugging Face link will be added when available.
+Discuss the method, experiments, and reproduction in [GitHub Discussions](https://github.com/qiangqiang-he/teacher-reversal-alignment/discussions) or the WeChat group below. The Hugging Face link will be added when available.
 
 ### WeChat group
 
