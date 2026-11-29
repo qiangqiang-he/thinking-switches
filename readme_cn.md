@@ -1,9 +1,9 @@
-# Thinking Switches
+# Teacher Reversal Alignment（教师反向对齐）
 
 [![arXiv: 已投稿](pictures/badge_arxiv.svg)](#论文)
 [![Hugging Face: coming soon](pictures/badge_huggingface.svg)](#交流讨论)
 [![WeChat: 加入群聊](pictures/badge_wechat.svg)](#微信群)
-[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/thinking-switches/discussions)
+[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/teacher-reversal-alignment/discussions)
 
 **Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along**
 
@@ -113,8 +113,8 @@ Token 层面的分析进一步区分了两种机制：特权解答会抑制 “w
 准备 Linux、Python **3.11**、兼容 CUDA 的 NVIDIA 驱动和 `tmux`，通过以下命令安装锁定的依赖：
 
 ```bash
-git clone https://github.com/qiangqiang-he/thinking-switches.git
-cd thinking-switches
+git clone https://github.com/qiangqiang-he/teacher-reversal-alignment.git
+cd teacher-reversal-alignment
 bash scripts/setup_env.sh
 source .venv/bin/activate
 ```
@@ -172,7 +172,7 @@ Controller 管理 batch 调度和 adapter 版本；Actor 使用 vLLM 生成学�
 
 ## 交流讨论
 
-欢迎通过 [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) 或下方微信群交流方法、实验与复现问题。Hugging Face 链接将在后续补充。
+欢迎通过 [GitHub Discussions](https://github.com/qiangqiang-he/teacher-reversal-alignment/discussions) 或下方微信群交流方法、实验与复现问题。Hugging Face 链接将在后续补充。
 
 ### 微信群
 
