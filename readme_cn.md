@@ -1,7 +1,7 @@
 # Teacher Reversal Alignment（教师反向对齐）
 
-[![arXiv: 已投稿](pictures/badge_arxiv.svg)](#论文)
-[![Hugging Face: coming soon](pictures/badge_huggingface.svg)](#交流讨论)
+<a href="#论文"><img src="pictures/badge_arxiv.png" alt="arXiv: 已投稿" width="162" height="24"></a>
+<a href="#交流讨论"><img src="pictures/badge_huggingface.png" alt="Hugging Face: coming soon" width="201" height="24"></a>
 [![WeChat: 加入群聊](pictures/badge_wechat.svg)](#微信群)
 [![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/thinking-switches/discussions)
 
