@@ -3,7 +3,7 @@
 [![arXiv: submitted](pictures/badge_arxiv.svg)](#paper)
 [![Hugging Face: coming soon](pictures/badge_huggingface.svg)](#community)
 [![WeChat: join group](pictures/badge_wechat.svg)](#wechat-group)
-[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/teacher-reversal-alignment/discussions)
+[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/thinking-switches/discussions)
 
 **Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along**
 
@@ -111,8 +111,8 @@ Token-level analysis distinguishes two mechanisms. Privileged solutions suppress
 Use Linux, Python **3.11**, a CUDA-compatible NVIDIA driver, and `tmux`. Install the pinned dependencies with:
 
 ```bash
-git clone https://github.com/qiangqiang-he/teacher-reversal-alignment.git
-cd teacher-reversal-alignment
+git clone https://github.com/qiangqiang-he/thinking-switches.git
+cd thinking-switches
 bash scripts/setup_env.sh
 source .venv/bin/activate
 ```
@@ -139,7 +139,7 @@ bash scripts/start_eval.sh configs/eval.yaml
 
 Both launchers use detached **tmux** sessions by default; add `--no-tmux` for foreground execution. Default response limits are **8,192 tokens for training** and **32,768 for evaluation**.
 
-The [experiment guide](docs/experiments.md) is reserved for detailed settings and reproduction instructions; its contents will be added separately.
+See the [experiment guide](docs/experiments.md) for dataset downloads and formats, 2/4/8-GPU profiles, launch commands, training notes, and measured training/evaluation times.
 
 ## Code structure
 
@@ -148,7 +148,7 @@ algorithm_plugins/   TRA, FKL, and privileged-context construction
 engine/              Controller, Actor, Learner, and offline Evaluator
 utils/               Configuration, losses, prompts, checkpoints, and scoring
 configs/             Training profiles and offline evaluation configuration
-docs/                Reserved experiment documentation
+docs/                English and Chinese experiment guides
 scripts/             Environment setup and Bash launchers
 data/                Five-record sample dataset
 pictures/            Figures used in the documentation
@@ -170,7 +170,7 @@ The paper has been **submitted to arXiv**. The public paper link and citation wi
 
 ## Community
 
-Discuss the method, experiments, and reproduction in [GitHub Discussions](https://github.com/qiangqiang-he/teacher-reversal-alignment/discussions) or the WeChat group below. The Hugging Face link will be added when available.
+Discuss the method, experiments, and reproduction in [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) or the WeChat group below. The Hugging Face link will be added when available.
 
 ### WeChat group
 

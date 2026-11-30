@@ -3,7 +3,7 @@
 [![arXiv: 已投稿](pictures/badge_arxiv.svg)](#论文)
 [![Hugging Face: coming soon](pictures/badge_huggingface.svg)](#交流讨论)
 [![WeChat: 加入群聊](pictures/badge_wechat.svg)](#微信群)
-[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/teacher-reversal-alignment/discussions)
+[![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/thinking-switches/discussions)
 
 **Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along**
 
@@ -113,8 +113,8 @@ Token 层面的分析进一步区分了两种机制：特权解答会抑制 “w
 准备 Linux、Python **3.11**、兼容 CUDA 的 NVIDIA 驱动和 `tmux`，通过以下命令安装锁定的依赖：
 
 ```bash
-git clone https://github.com/qiangqiang-he/teacher-reversal-alignment.git
-cd teacher-reversal-alignment
+git clone https://github.com/qiangqiang-he/thinking-switches.git
+cd thinking-switches
 bash scripts/setup_env.sh
 source .venv/bin/activate
 ```
@@ -141,7 +141,7 @@ bash scripts/start_eval.sh configs/eval.yaml
 
 两个启动脚本默认使用后台 **tmux** 会话，添加 `--no-tmux` 可前台运行。默认最大回复长度为**训练 8,192 tokens、评测 32,768 tokens**。
 
-详细实验设置与复现说明将另行补充至[实验文档](docs/experiments_cn.md)，目前仅预留文档入口。
+数据下载与格式、双卡/四卡/八卡配置、启动命令、训练注意事项及实测训练和评估耗时，见[实验运行指南](docs/experiments_cn.md)。
 
 ## 代码结构
 
@@ -150,7 +150,7 @@ algorithm_plugins/   TRA、FKL 与特权上下文构造
 engine/              Controller、Actor、Learner 与离线 Evaluator
 utils/               配置、损失、prompt、检查点与判分工具
 configs/             各卡数训练配置与离线评测配置
-docs/                预留的实验文档入口
+docs/                中英文实验运行指南
 scripts/             环境安装和 Bash 启动脚本
 data/                五条格式样例
 pictures/            文档使用的图片
@@ -172,7 +172,7 @@ Controller 管理 batch 调度和 adapter 版本；Actor 使用 vLLM 生成学�
 
 ## 交流讨论
 
-欢迎通过 [GitHub Discussions](https://github.com/qiangqiang-he/teacher-reversal-alignment/discussions) 或下方微信群交流方法、实验与复现问题。Hugging Face 链接将在后续补充。
+欢迎通过 [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) 或下方微信群交流方法、实验与复现问题。Hugging Face 链接将在后续补充。
 
 ### 微信群
 
