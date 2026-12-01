@@ -182,4 +182,4 @@ Controller 管理 batch 调度和 adapter 版本；Actor 使用 vLLM 生成学�
   <img src="pictures/wechat_group_qr.jpg" width="420" alt="TRA 后训练交流群的微信群二维码。">
 </p>
 
-本次二维码有效期为 **2026 年 12 月 6 日前**。若二维码失效，请联系 [Qiangqiang He](mailto:qqh@smail.nju.edu.cn) 获取新的入群邀请。
+本次二维码有效期为 **2026 年 12 月 8 日前**。若二维码失效，请联系 [Qiangqiang He](mailto:qqh@smail.nju.edu.cn) 获取新的入群邀请。

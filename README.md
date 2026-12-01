@@ -180,4 +180,4 @@ Scan the code to join **TRA | 后训练交流群** for discussion of TRA and pos
   <img src="pictures/wechat_group_qr.jpg" width="420" alt="WeChat QR code for the TRA post-training discussion group.">
 </p>
 
-The supplied QR code is valid **before December 6, 2026**. If it expires, please contact [Qiangqiang He](mailto:qqh@smail.nju.edu.cn) for an updated invitation.
+The supplied QR code is valid **before December 8, 2026**. If it expires, please contact [Qiangqiang He](mailto:qqh@smail.nju.edu.cn) for an updated invitation.
