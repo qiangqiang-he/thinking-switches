@@ -1,8 +1,7 @@
 # Teacher Reversal Alignment（教师反向对齐）
 
-<a href="#论文"><img src="pictures/badge_arxiv.png" alt="arXiv: 已投稿" width="162" height="24"></a>
-<a href="#交流讨论"><img src="pictures/badge_huggingface.png" alt="Hugging Face: coming soon" width="201" height="24"></a>
-[![WeChat: 加入群聊](pictures/badge_wechat.svg)](#微信群)
+<a href="https://arxiv.org/pdf/2611.38946"><img src="pictures/badge_arxiv.svg" alt="arXiv: 2611.38946" width="162" height="24"></a>
+<a href="https://huggingface.co/papers/2611.38946"><img src="pictures/badge_huggingface.svg" alt="Hugging Face: 论文" width="201" height="24"></a>
 [![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/thinking-switches/discussions)
 
 **Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along**
@@ -168,18 +167,8 @@ Controller 管理 batch 调度和 adapter 版本；Actor 使用 vLLM 生成学�
 
 ## 论文
 
-论文已**提交至 arXiv**，公开论文链接与引用信息将在获得 arXiv 编号后补充。
+论文链接：[arXiv（2611.38946）](https://arxiv.org/pdf/2611.38946) · [Hugging Face Papers](https://huggingface.co/papers/2611.38946)。
 
 ## 交流讨论
 
-欢迎通过 [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) 或下方微信群交流方法、实验与复现问题。Hugging Face 链接将在后续补充。
-
-### 微信群
-
-扫描下方二维码加入 **TRA | 后训练交流群**，交流 TRA 与后训练相关研究。
-
-<p align="center">
-  <img src="pictures/wechat_group_qr.jpg" width="420" alt="TRA 后训练交流群的微信群二维码。">
-</p>
-
-本次二维码有效期为 **2026 年 12 月 8 日前**。若二维码失效，请联系 [Qiangqiang He](mailto:qqh@smail.nju.edu.cn) 获取新的入群邀请。
+欢迎通过 [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) 交流方法、实验与复现问题。

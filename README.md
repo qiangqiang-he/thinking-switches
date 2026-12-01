@@ -1,8 +1,7 @@
 # Teacher Reversal Alignment
 
-<a href="#paper"><img src="pictures/badge_arxiv.png" alt="arXiv: submitted" width="162" height="24"></a>
-<a href="#community"><img src="pictures/badge_huggingface.png" alt="Hugging Face: coming soon" width="201" height="24"></a>
-[![WeChat: join group](pictures/badge_wechat.svg)](#wechat-group)
+<a href="https://arxiv.org/pdf/2611.38946"><img src="pictures/badge_arxiv.svg" alt="arXiv: 2611.38946" width="162" height="24"></a>
+<a href="https://huggingface.co/papers/2611.38946"><img src="pictures/badge_huggingface.svg" alt="Hugging Face: paper" width="201" height="24"></a>
 [![GitHub Discussions](pictures/badge_discussions.svg)](https://github.com/qiangqiang-he/thinking-switches/discussions)
 
 **Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along**
@@ -166,18 +165,8 @@ The training runtime is adapted from FrugalOPL. Code is released under the [Apac
 
 ## Paper
 
-The paper has been **submitted to arXiv**. The public paper link and citation will be added once the arXiv identifier is available.
+Read the paper on [arXiv (2611.38946)](https://arxiv.org/pdf/2611.38946) or [Hugging Face Papers](https://huggingface.co/papers/2611.38946).
 
 ## Community
 
-Discuss the method, experiments, and reproduction in [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) or the WeChat group below. The Hugging Face link will be added when available.
-
-### WeChat group
-
-Scan the code to join **TRA | 后训练交流群** for discussion of TRA and post-training research.
-
-<p align="center">
-  <img src="pictures/wechat_group_qr.jpg" width="420" alt="WeChat QR code for the TRA post-training discussion group.">
-</p>
-
-The supplied QR code is valid **before December 8, 2026**. If it expires, please contact [Qiangqiang He](mailto:qqh@smail.nju.edu.cn) for an updated invitation.
+Discuss the method, experiments, and reproduction in [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions).
