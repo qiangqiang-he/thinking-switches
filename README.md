@@ -170,3 +170,19 @@ Read the paper on [arXiv (2611.38946)](https://arxiv.org/pdf/2611.38946) or [Hug
 ## Community
 
 Discuss the method, experiments, and reproduction in [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions).
+
+## Citation
+
+If you find this work useful in your research, please cite:
+
+```bibtex
+@misc{he2026thinkingswitches,
+  title         = {{Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along}},
+  author        = {He, Qiangqiang and Li, Jin and Du, Mingxuan and Xu, Benfeng},
+  year          = {2026},
+  eprint        = {2611.38946},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.38946}
+}
+```

@@ -172,3 +172,19 @@ Controller 管理 batch 调度和 adapter 版本；Actor 使用 vLLM 生成学�
 ## 交流讨论
 
 欢迎通过 [GitHub Discussions](https://github.com/qiangqiang-he/thinking-switches/discussions) 交流方法、实验与复现问题。
+
+## 引用
+
+如果本工作对你的研究有帮助，欢迎引用：
+
+```bibtex
+@misc{he2026thinkingswitches,
+  title         = {{Privileged Teachers Were Never About Teaching Knowledge: They Were Thinking Switches All Along}},
+  author        = {He, Qiangqiang and Li, Jin and Du, Mingxuan and Xu, Benfeng},
+  year          = {2026},
+  eprint        = {2611.38946},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.38946}
+}
+```
